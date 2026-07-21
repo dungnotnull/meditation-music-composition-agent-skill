@@ -1,0 +1,99 @@
+# meditation-music-composition main configuration
+
+project:
+  name: "meditation-music-composition"
+  version: "1.1.0"
+  domain: "Music Therapy & Applied Psychoacoustics"
+  description: "Evidence-backed meditation and sound-therapy music composition harness"
+
+analysis:
+  default_language: "en"
+  supported_languages: ["en", "vi"]
+  quality_gates:
+    universal:
+      - id: "U1"
+        name: "source_count"
+        min_sources: 3
+        min_academic: 1
+      - id: "U2"
+        name: "disclosure_placement"
+        position: "before_recommendation"
+      - id: "U3"
+        name: "evidence_hierarchy"
+        tiers: [1, 2, 3, 4]
+      - id: "U4"
+        name: "language_match"
+        strict: true
+      - id: "U5"
+        name: "template_compliance"
+        required_sections:
+          - "executive_summary"
+          - "inputs_scope"
+          - "evidence_collected"
+          - "analysis"
+          - "disclosure"
+          - "conclusion"
+      - id: "U6"
+        name: "claim_traceability"
+        require_source_or_flag: true
+    domain:
+      - id: "G1"
+        name: "brain_wave_specification"
+        require_formula: true
+        require_hz: true
+      - id: "G2"
+        name: "solfeggio_discipline"
+        flag_traditional: true
+        tier_level: 4
+      - id: "G3"
+        name: "therapy_evidence"
+        require_cochrane_or_amta: true
+      - id: "G4"
+        name: "contraindication_screen"
+        position: "before_recommendation"
+        required: true
+
+  degradation:
+    levels: 5
+    auto_retry: 2
+    exit_on_failure: false
+    banner_template: "[!] LIMITATION NOTICE: Level {level} - {message}"
+
+  output:
+    template_path: "assets/templates/composition-report.md"
+    encoding: "utf-8"
+    line_ending: "LF"
+    bom: false
+
+knowledge:
+  base_path: "SECOND-KNOWLEDGE-BRAIN.md"
+  update_schedule: "weekly"
+  academic_schedule: "monday 8:00"
+  news_schedule: "daily 7:00"
+  sources: ["semantic_scholar", "arxiv", "rss"]
+  dedup:
+    method: "sha256"
+    case_insensitive: true
+  scoring:
+    recency_weight: 0.4
+    relevance_weight: 0.4
+    citation_weight: 0.2
+    max_score: 10
+  crawl:
+    timeout: 30
+    max_retries: 3
+    batch_size: 50
+
+validation:
+  strict_mode: false
+  fail_fast: false
+  warn_on_deprecated: true
+  schema_validation: true
+
+logging:
+  level: "INFO"
+  format: "standard"
+  console: true
+  file: true
+  rotation: "10MB"
+  retention: 5

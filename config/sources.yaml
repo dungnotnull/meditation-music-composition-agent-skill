@@ -1,0 +1,73 @@
+# Data source configurations
+
+sources:
+  academic:
+    semantic_scholar:
+      name: "Semantic Scholar"
+      base_url: "https://api.semanticscholar.org/graph/v1"
+      api_key: ""  # Set via SEMANTIC_API_KEY environment variable
+      timeout: 30
+      max_results: 50
+      rate_limit: 100  # requests per minute
+      tier: 2
+      enabled: true
+
+    arxiv:
+      name: "ArXiv"
+      base_url: "http://export.arxiv.org/api/query"
+      timeout: 30
+      max_results: 50
+      categories:
+        - "q-bio.NC"  # Neuroscience and behavior
+        - "cs.NE"     # Neural and evolutionary computing
+        - "physics.med-ph"  # Medical physics
+      tier: 2
+      enabled: true
+
+  professional:
+    cochrane:
+      name: "Cochrane Library"
+      base_url: "https://www.cochranelibrary.com/"
+      search_path: "/advancedSearch"
+      timeout: 30
+      tier: 1
+      enabled: true
+
+    amta:
+      name: "American Music Therapy Association"
+      base_url: "https://www.musictherapy.org/"
+      timeout: 30
+      tier: 3
+      enabled: true
+
+    nccih:
+      name: "NIH NCCIH"
+      base_url: "https://www.nccih.nih.gov/"
+      timeout: 30
+      tier: 2
+      enabled: true
+
+  rss:
+    music_therapy:
+      name: "Music Therapy News"
+      url: "https://musictherapy.org/feed/"
+      update_frequency: "daily"
+      timeout: 15
+      tier: 3
+      enabled: true
+
+    neuroscience_news:
+      name: "Neuroscience News"
+      url: "https://neurosciencenews.com/feed/"
+      update_frequency: "daily"
+      timeout: 15
+      tier: 3
+      enabled: true
+
+  fallback:
+    wikipedia:
+      name: "Wikipedia"
+      base_url: "https://en.wikipedia.org/wiki/"
+      timeout: 15
+      tier: 4
+      enabled: false  # Only enable in degraded mode

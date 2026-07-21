@@ -1,0 +1,139 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://meditation-music-composition/schemas/requirements-schema.json",
+  "title": "Requirements Object Schema",
+  "description": "Schema for the structured requirements object passed between sub-skills in the meditation music composition harness",
+  "type": "object",
+  "required": ["object", "therapeutic_goal", "language", "scope"],
+  "properties": {
+    "object": {
+      "type": "string",
+      "description": "Object of analysis or composition",
+      "minLength": 1,
+      "examples": [
+        "meditation music for anxiety reduction",
+        "sleep induction composition",
+        "focus enhancement audio"
+      ]
+    },
+    "therapeutic_goal": {
+      "type": "string",
+      "description": "Primary therapeutic goal for the composition",
+      "enum": [
+        "sleep",
+        "deep_meditation",
+        "relaxation",
+        "focus",
+        "anxiety_reduction",
+        "stress_reduction",
+        "pain_management",
+        "other"
+      ]
+    },
+    "language": {
+      "type": "string",
+      "description": "Output language preference",
+      "enum": ["en", "vi"]
+    },
+    "scope": {
+      "type": "string",
+      "description": "Analysis scope and boundaries",
+      "minLength": 1
+    },
+    "constraints": {
+      "type": "array",
+      "description": "User-specified constraints or limitations",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "examples": [
+        ["headphone delivery only", "no Solfeggio frequencies", "max duration 30min"]
+      ]
+    },
+    "timeframe": {
+      "type": "string",
+      "description": "Timeframe for composition or analysis",
+      "examples": ["immediate", "within 1 week", "ongoing"]
+    },
+    "available_inputs": {
+      "type": "array",
+      "description": "Available input materials or data",
+      "items": {
+        "type": "string"
+      }
+    },
+    "target_audience": {
+      "type": "string",
+      "description": "Target audience for the composition",
+      "examples": [
+        "clinical population",
+        "general relaxation",
+        "meditation practitioners",
+        "children",
+        "elderly"
+      ]
+    },
+    "delivery_format": {
+      "type": "string",
+      "description": "Delivery format for the composition",
+      "enum": ["headphones", "speakers", "streaming", "any"],
+      "default": "any"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "description": "Target duration in minutes",
+      "minimum": 5,
+      "maximum": 120,
+      "default": 20
+    },
+    "contraindications_known": {
+      "type": "array",
+      "description": "Known contraindications or safety considerations",
+      "items": {
+        "type": "string",
+        "enum": [
+          "epilepsy",
+          "photosensitive_epilepsy",
+          "tinnitus",
+          "hearing_impairment",
+          "PTSD",
+          "psychiatric_condition",
+          "pregnancy",
+          "other"
+        ]
+      }
+    },
+    "include_solfeggio": {
+      "type": "boolean",
+      "description": "Whether to include Solfeggio frequencies (will be flagged Tier 4)",
+      "default": false
+    },
+    "solfeggio_preference": {
+      "type": "number",
+      "description": "Specific Solfeggio frequency if requested",
+      "enum": [396, 417, 528, 639, 741, 852, 963, 174, 285]
+    },
+    "custom_parameters": {
+      "type": "object",
+      "description": "Additional custom parameters specified by user",
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false,
+  "examples": [
+    {
+      "object": "meditation music for pre-surgery anxiety",
+      "therapeutic_goal": "anxiety_reduction",
+      "language": "en",
+      "scope": "Single session for immediate pre-surgery use",
+      "constraints": ["headphone delivery only", "max duration 30 minutes"],
+      "timeframe": "immediate",
+      "target_audience": "clinical population",
+      "delivery_format": "headphones",
+      "duration_minutes": 20,
+      "contraindications_known": [],
+      "include_solfeggio": false
+    }
+  ]
+}
